@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SalesFlow Analytics - Dark Dashboard</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+
+  <!-- App CSS -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <!-- ==================== HTML STRUCTURE ==================== -->
+  <header class="header">
+    <div class="header-container">
+      <div class="logo">
+        <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+        <h1 class="heading-font">SalesFlow</h1>
+      </div>
+      <div class="header-actions">
+        <button class="notification-btn">🔔</button>
+        <button class="profile-btn">👤</button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-title">Main</div>
+        <a href="#" class="nav-item active">
+          <span class="nav-icon">📊</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">📈</span>
+          <span>Analytics</span>
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">💰</span>
+          <span>Sales</span>
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">📦</span>
+          <span>Orders</span>
+        </a>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Management</div>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">👥</span>
+          <span>Customers</span>
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">🏪</span>
+          <span>Products</span>
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">📋</span>
+          <span>Inventory</span>
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">📊</span>
+          <span>Reports</span>
+        </a>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Settings</div>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">⚙️</span>
+          <span>Settings</span>
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">🔒</span>
+          <span>Security</span>
+        </a>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="main-content" id="main-content">
+    <div class="dashboard-header">
+      <h1 class="dashboard-title heading-font">Sales Analytics Dashboard</h1>
+      <p class="dashboard-subtitle">Monitor your business performance and key metrics in real-time</p>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card loading" style="animation-delay: 0.1s">
+        <div class="kpi-header">
+          <div class="kpi-title">Total Revenue</div>
+          <div class="kpi-icon">💰</div>
+        </div>
+        <div class="kpi-value" id="total-revenue">$847,392</div>
+        <div class="kpi-change positive"><span>↗</span><span>+12.5% from last month</span></div>
+      </div>
+
+      <div class="kpi-card loading" style="animation-delay: 0.2s">
+        <div class="kpi-header">
+          <div class="kpi-title">Total Orders</div>
+          <div class="kpi-icon">📦</div>
+        </div>
+        <div class="kpi-value" id="total-orders">2,847</div>
+        <div class="kpi-change positive"><span>↗</span><span>+8.2% from last month</span></div>
+      </div>
+
+      <div class="kpi-card loading" style="animation-delay: 0.3s">
+        <div class="kpi-header">
+          <div class="kpi-title">Active Customers</div>
+          <div class="kpi-icon">👥</div>
+        </div>
+        <div class="kpi-value" id="active-customers">12,847</div>
+        <div class="kpi-change negative"><span>↘</span><span>-2.1% from last month</span></div>
+      </div>
+
+      <div class="kpi-card loading" style="animation-delay: 0.4s">
+        <div class="kpi-header">
+          <div class="kpi-title">Conversion Rate</div>
+          <div class="kpi-icon">📈</div>
+        </div>
+        <div class="kpi-value" id="conversion-rate">4.24%</div>
+        <div class="kpi-change positive"><span>↗</span><span>+0.8% from last month</span></div>
+      </div>
+
+      <div class="kpi-card loading" style="animation-delay: 0.5s">
+        <div class="kpi-header">
+          <div class="kpi-title">Average Order Value</div>
+          <div class="kpi-icon">💳</div>
+        </div>
+        <div class="kpi-value" id="avg-order-value">$297.50</div>
+        <div class="kpi-change positive"><span>↗</span><span>+5.3% from last month</span></div>
+      </div>
+
+      <div class="kpi-card loading" style="animation-delay: 0.6s">
+        <div class="kpi-header">
+          <div class="kpi-title">Return Rate</div>
+          <div class="kpi-icon">🔄</div>
+        </div>
+        <div class="kpi-value" id="return-rate">2.1%</div>
+        <div class="kpi-change positive"><span>↘</span><span>-0.3% from last month</span></div>
+      </div>
+    </div>
+
+    <!-- Main Charts -->
+    <div class="charts-grid">
+      <div class="chart-card loading" style="animation-delay: 0.7s">
+        <div class="chart-header">
+          <h3 class="chart-title">Revenue Trends</h3>
+          <select class="chart-period" id="revenue-period">
+            <option value="7d">Last 7 days</option>
+            <option value="30d" selected>Last 30 days</option>
+            <option value="90d">Last 90 days</option>
+            <option value="1y">Last year</option>
+          </select>
+        </div>
+        <div class="chart-container"><canvas id="revenue-chart"></canvas></div>
+      </div>
+
+      <div class="chart-card loading" style="animation-delay: 0.8s">
+        <div class="chart-header">
+          <h3 class="chart-title">Sales by Category</h3>
+          <button class="chart-period">This Month</button>
+        </div>
+        <div class="chart-container"><canvas id="category-chart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Secondary Charts -->
+    <div class="secondary-charts">
+      <div class="chart-card loading" style="animation-delay: 0.9s">
+        <div class="chart-header">
+          <h3 class="chart-title">Top Products Performance</h3>
+          <button class="chart-period">Last 30 days</button>
+        </div>
+        <div class="chart-container"><canvas id="products-chart"></canvas></div>
+      </div>
+
+      <div class="chart-card loading" style="animation-delay: 1.0s">
+        <div class="chart-header">
+          <h3 class="chart-title">Customer Acquisition</h3>
+          <button class="chart-period">This Quarter</button>
+        </div>
+        <div class="chart-container"><canvas id="acquisition-chart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Recent Orders Table -->
+    <div class="table-card loading" style="animation-delay: 1.1s">
+      <div class="table-header">
+        <h3 class="table-title">Recent High-Value Orders</h3>
+        <div class="table-actions">
+          <button class="table-btn">Export</button>
+          <button class="table-btn">Filter</button>
+          <button class="table-btn">Refresh</button>
+        </div>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Product</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th>Location</th>
+              <th>Payment</th>
+            </tr>
+          </thead>
+          <tbody id="orders-table-body">
+            <tr>
+              <td><strong>#ORD-2024-001</strong></td>
+              <td>Sarah Johnson</td>
+              <td>MacBook Pro 16" M3</td>
+              <td><strong>$2,499.00</strong></td>
+              <td><span class="status-badge status-completed">Completed</span></td>
+              <td>Jan 15, 2024</td>
+              <td>New York, NY</td>
+              <td>Credit Card</td>
+            </tr>
+            <tr>
+              <td><strong>#ORD-2024-002</strong></td>
+              <td>Michael Chen</td>
+              <td>iPhone 15 Pro Max</td>
+              <td><strong>$1,199.00</strong></td>
+              <td><span class="status-badge status-shipped">Shipped</span></td>
+              <td>Jan 14, 2024</td>
+              <td>San Francisco, CA</td>
+              <td>Apple Pay</td>
+            </tr>
+            <tr>
+              <td><strong>#ORD-2024-003</strong></td>
+              <td>Emily Rodriguez</td>
+              <td>iPad Pro 12.9" + Apple Pencil</td>
+              <td><strong>$1,428.00</strong></td>
+              <td><span class="status-badge status-processing">Processing</span></td>
+              <td>Jan 14, 2024</td>
+              <td>Austin, TX</td>
+              <td>PayPal</td>
+            </tr>
+            <tr>
+              <td><strong>#ORD-2024-004</strong></td>
+              <td>David Kim</td>
+              <td>AirPods Pro + MagSafe Charger</td>
+              <td><strong>$328.00</strong></td>
+              <td><span class="status-badge status-completed">Completed</span></td>
+              <td>Jan 13, 2024</td>
+              <td>Seattle, WA</td>
+              <td>Credit Card</td>
+            </tr>
+            <tr>
+              <td><strong>#ORD-2024-005</strong></td>
+              <td>Lisa Thompson</td>
+              <td>Apple Watch Ultra 2</td>
+              <td><strong>$799.00</strong></td>
+              <td><span class="status-badge status-shipped">Shipped</span></td>
+              <td>Jan 13, 2024</td>
+              <td>Miami, FL</td>
+              <td>Apple Pay</td>
+            </tr>
+            <tr>
+              <td><strong>#ORD-2024-006</strong></td>
+              <td>James Wilson</td>
+              <td>Mac Studio + Studio Display</td>
+              <td><strong>$3,598.00</strong></td>
+              <td><span class="status-badge status-processing">Processing</span></td>
+              <td>Jan 12, 2024</td>
+              <td>Chicago, IL</td>
+              <td>Bank Transfer</td>
+            </tr>
+            <tr>
+              <td><strong>#ORD-2024-007</strong></td>
+              <td>Anna Martinez</td>
+              <td>MacBook Air M3 + Accessories</td>
+              <td><strong>$1,649.00</strong></td>
+              <td><span class="status-badge status-completed">Completed</span></td>
+              <td>Jan 12, 2024</td>
+              <td>Denver, CO</td>
+              <td>Credit Card</td>
+            </tr>
+            <tr>
+              <td><strong>#ORD-2024-008</strong></td>
+              <td>Robert Brown</td>
+              <td>iPhone 15 + Case + Screen Protector</td>
+              <td><strong>$899.00</strong></td>
+              <td><span class="status-badge status-cancelled">Cancelled</span></td>
+              <td>Jan 11, 2024</td>
+              <td>Boston, MA</td>
+              <td>Credit Card</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- App JS (defer ensures DOM is ready for our code) -->
+  <script src="script.js" defer></script>
+</body>
+</html>
+
+
+
